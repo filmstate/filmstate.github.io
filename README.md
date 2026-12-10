@@ -1,115 +1,125 @@
+<div align="center">
+
 # FilmState
 
-A cinema house for every screen: what is showing this week, the films arriving
-next, and the ones you keep.
+### Stop scrolling. Start watching.
 
-The app runs in two places from one codebase:
+FilmState answers the only question that matters at 9pm: **what do I watch tonight?** New films in cinemas this week, the best movies streaming now, and the top rated films by genre, all on one calm page, with a watchlist that remembers everything for you.
 
-- **FilmState app** (Base44) — full house: accounts, server-side reviews, a
-  watchlist stored per person.
-- **filmstate.github.io** (static) — the public reading room: the whole
-  catalogue, no account required, watchlist kept on the visitor's own device.
+<br>
 
----
+[**▶ Open FilmState**](https://filmstate.github.io/)
 
-## Running it locally
+[Live site](https://filmstate.github.io/) · [Features](#features) · [How it works](#how-it-works) · [FAQ](#faq)
 
-```bash
-npm install
-npm run dev
-```
+<br>
 
-The app talks to the `tmdb` backend function for all film data, so the Base44
-sandbox (or a deployed app) has to be reachable; `TMDB_API_KEY` is held there as
-a secret and never reaches the browser.
+![Live](https://img.shields.io/badge/live-filmstate.github.io-c9a227?style=for-the-badge&labelColor=0b0b0d)
+![Pages](https://img.shields.io/badge/film%20pages-382-0b0b0d?style=for-the-badge&labelColor=c9a227)
+![No signup](https://img.shields.io/badge/signup-not%20required-0b0b0d?style=for-the-badge&labelColor=1c1c22)
+![Static](https://img.shields.io/badge/hosted-GitHub%20Pages-0b0b0d?style=for-the-badge&labelColor=1c1c22)
 
-```bash
-npm run build       # production build
-npm run prerender   # writes one real page per route (needs dist/ and a TMDB key)
-npm run lint
-```
+</div>
 
 ---
 
-## The static build
+## What is FilmState?
 
-`VITE_STATIC_MODE=true` is the only switch. It does four things:
+A film discovery house, not another endless feed.
 
-| Where | What changes |
+Open the site and you get three straight answers: what just landed in cinemas, what is worth streaming tonight, and what the best films in any genre actually are. Every film has a real page with its title, year, synopsis, cast and where to watch. Save what you like to your watchlist and it stays on your device.
+
+No sign-up. No email wall. No "create an account to continue". No app to install.
+
+> **Live:** [https://filmstate.github.io/](https://filmstate.github.io/)
+
+---
+
+## Features
+
+- **Tonight, not a rabbit hole.** Curated shelves instead of an infinite algorithm feed: Now Showing, New Releases, Streaming Now, Trending, Top Rated, By Genre.
+- **A real page for every film.** 382 pre-rendered pages, so a film link opens the film with its own title, synopsis and canonical URL, not a blank app shell.
+- **Watchlist that stays yours.** Saved in your own browser. No account, no server copy, no newsletter.
+- **Where to watch, without guessing.** Each film page points to the official providers.
+- **Instant load.** Static build, split chunks, images straight from the poster CDN. No spinner, no hydration wall.
+- **Works on every screen.** Phone, tablet, desktop. Add it to your home screen and it opens like an app.
+- **Shareable links.** Send `/movie/the-dark-knight-2008/` to a friend and it opens that film, not the home page.
+- **Built to be found.** Sitemap, robots, canonical URLs, Open Graph cards and schema.org markup on every film page.
+
+---
+
+## How it works
+
+1. Open [filmstate.github.io](https://filmstate.github.io/).
+2. Pick a lane: in cinemas this week, streaming now, or a genre.
+3. Open a film, read the synopsis, jump to where it is streaming.
+4. Hit save. Your watchlist is waiting next time you open the tab.
+
+The catalogue is fetched once at build time, then every film route is written out as its own static page. Visitors get HTML first, the app hydrates on top, so the page reads instantly even on a slow connection.
+
+---
+
+## Built with
+
+| Layer | Choice |
 | --- | --- |
-| `src/lib/staticMode.js` | The flag itself, read once at build time. |
-| `src/App.jsx` | Sign-in, register and password routes redirect home; the watchlist stops asking for an account. |
-| `src/components/AccountMenu.jsx` | The account control is not rendered. |
-| `src/components/reviews/ReviewSection.jsx` | Reviews are hidden — they live on the app's own server. |
-
-Watchlists in static mode are kept in `localStorage` (see
-`src/lib/WatchlistContext.jsx`), so nothing a visitor saves leaves their device.
+| Frontend | React + Vite, Tailwind CSS |
+| Data | TMDB API, cached at build time |
+| Prerender | Node script that writes 382 routes with their own metadata |
+| Hosting | GitHub Pages via GitHub Actions |
+| Accounts | None in static mode, watchlist lives on the device |
 
 ---
 
-## Deploying to GitHub Pages
+## Deploy your own copy
 
-1. Push this repository to GitHub with `main` as the default branch — the
-   workflow at `.github/workflows/deploy.yml` runs on every push to it.
-2. **Settings → Secrets and variables → Actions → New repository secret**
-   - `TMDB_API_KEY` — the same key the app uses. Every film page is written
-     with its own title, synopsis and structured data from it.
-3. **Settings → Pages → Source: GitHub Actions.**
-4. Push to `main`. The workflow builds, prerenders, and publishes `dist/`.
-
-The build reads `VITE_API_BASE` (set in the workflow) — the published Base44
-app's origin, which is the only place film data can come from on a static host.
-Change it there if the app is ever served from another address.
-
-### What the build produces
-
-- **One page per route.** `scripts/prerender.mjs` walks `public/sitemap.xml`
-  and writes `dist/movie/the-dark-knight-2008/index.html` and its siblings,
-  each with its own `<title>`, description, canonical, social tags, JSON-LD and
-  a readable fallback inside `#root`. Deep links therefore answer **200**, not
-  404, and are indexable without JavaScript. React replaces the fallback on
-  mount.
-- **`404.html` fallback.** A path outside the sitemap still boots the app (a
-  film found in search, a new release), while every prerendered route keeps its
-  own 200.
-- **`sitemap.xml`** — 401 routes, homepage first, valid XML.
-- **`robots.txt`** — allows crawling, points at the sitemap.
-- **Brand assets** — `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`,
-  `og-1200x630.jpg` (41 KB) and `manifest.json`, all served from the site
-  itself, not a third-party CDN.
-
-Prerendering is best-effort by design: a route that fails is still written with
-its own canonical and a title from its slug, and the deploy continues.
+1. Fork the repo.
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Settings → Secrets and variables → Actions → add `TMDB_API_KEY`.
+4. Push to `main`. The workflow builds, prerenders and deploys.
 
 ---
 
-## Structure
+## FAQ
 
-```
-src/pages/          routes (Discovery, Browse, MovieDetail, TvDetail, …)
-src/components/     shared furniture, grouped by area
-src/lib/            data, links, theme, watchlist, page metadata
-base44/functions/   tmdb proxy, AI helpers
-scripts/prerender.mjs
-.github/workflows/deploy.yml
-public/             sitemap, robots, icons, share card, verification file
-```
+**Is FilmState free?**
+Yes. No paywall, no account, no premium tier.
+
+**Do I need to sign up?**
+No. Nothing asks for an email or a login.
+
+**Where is my watchlist stored?**
+In your own browser's local storage. It never leaves your device.
+
+**Where does the film data come from?**
+TMDB. Titles, synopses, posters and ratings are pulled at build time and cached.
+
+**Why does each film have its own URL?**
+So links are shareable and search engines can index the catalogue properly.
+
+**Does it work on mobile?**
+Yes. Open it in any mobile browser and add it to your home screen.
 
 ---
 
-## Data
+## Popular searches that lead here
 
-Film data, posters and stills courtesy of TMDB. FilmState is not endorsed or
-certified by TMDB.
+`what to watch tonight` · `best movies to stream now` · `new movies in cinemas this week` · `top rated movies by genre` · `what should I watch` · `movie watchlist app` · `movie discovery site` · `best films to watch tonight` · `streaming picks this week`
+
+---
+
+## Data and attribution
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. Film data, posters and stills are courtesy of TMDB. All titles, artwork and trademarks belong to their respective owners.
+
+FilmState is an independent project. It is not affiliated with any studio or streaming service. Where-to-watch links point to the official providers.
 
 ---
 
 <div align="center">
 
-## Ready to find something to watch?
+### Tonight's film is one click away.
 
-### **[filmstate.github.io](https://filmstate.github.io/)**
-
-*What is showing this week, what arrives next, and the films you keep. Free, and no account needed to browse.*
+[**▶ filmstate.github.io**](https://filmstate.github.io/)
 
 </div>
