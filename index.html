@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Consent Mode v2: nothing may be stored until the visitor answers the
+         banner, which then sends the update for all four signals. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+    </script>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l !== 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-5XS9BMQC');
+    </script>
+    <!-- End Google Tag Manager -->
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://filmstate.github.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://base44.app" crossorigin />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="New movies in cinemas this week, the best new films to stream now, and the top rated movies by genre — with a watchlist for all of them." />
+    <meta name="application-name" content="FilmState" />
+    <meta property="og:site_name" content="FilmState" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="What to Watch Tonight — Best Movies to Stream | FilmState" />
+    <meta property="og:description" content="New movies in cinemas this week, the best new films to stream now, and the top rated movies by genre — one watchlist for all of them." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://filmstate.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What to Watch Tonight — Best Movies to Stream | FilmState" />
+    <meta name="twitter:description" content="New movies in cinemas this week, the best new films to stream now, and the top rated movies by genre." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:image" content="https://filmstate.github.io/og-1200x630.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FilmState — film discovery and watchlist" />
+    <meta name="twitter:image" content="https://filmstate.github.io/og-1200x630.jpg" />
+    <title>What to Watch Tonight — Best Movies to Stream | FilmState</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://filmstate.github.io/#website",
+        "name": "FilmState",
+        "url": "https://filmstate.github.io/",
+        "inLanguage": "en",
+        "description": "What to watch tonight: new movies in cinemas, best new films to stream now, and top rated movies by genre.",
+        "publisher": { "@id": "https://filmstate.github.io/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://filmstate.github.io/search?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://filmstate.github.io/#organization",
+        "name": "FilmState",
+        "url": "https://filmstate.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://filmstate.github.io/icon-512.png"
+        },
+        "description": "An independent film discovery house: new releases, what to watch tonight, and a watchlist for every film you mean to see. Film data, posters and stills courtesy of TMDB; FilmState is not endorsed or certified by TMDB."
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XS9BMQC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <script>
+      /* GitHub Pages serves 404.html for a deep link; it parks the real path here
+         and this puts it back before the app boots, so /movie/... keeps its URL. */
+      (function () {
+        try {
+          var parked = sessionStorage.getItem('fs:path');
+          if (!parked) return;
+          sessionStorage.removeItem('fs:path');
+          if (parked.charAt(0) === '/' && parked !== window.location.pathname + window.location.search) {
+            window.history.replaceState(null, '', parked);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
