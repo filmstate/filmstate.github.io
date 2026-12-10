@@ -1,0 +1,1 @@
+export const CATEGORIES = ['Music', 'Movies', 'Books'];

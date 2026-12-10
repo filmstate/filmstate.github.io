@@ -1,0 +1,797 @@
+/* Same face the ASCII hero renders with, so the small wordmark matches it */
+@font-face {
+  font-family: "GoogleSansFlex";
+  src: url("https://base44.app/api/apps/69cbcd44d3da2a5cef013f5e/files/mp/public/69cbcd44d3da2a5cef013f5e/a1313b85a_fontFamily_font_mt1aai5g.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Accent display face: characterful notched grotesque, used only for the
+   small wordmark and the large page H1 */
+@font-face {
+  font-family: "Stack Sans Notch";
+  src: url("https://fonts.gstatic.com/s/stacksansnotch/v5/TwMV-JcVXlQd3ooGEx9EbUzgioTrzhoRZQ.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes coverArrive {
+  from { opacity: .65; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes plasmaFlow {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@keyframes cellPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.75; }
+}
+
+@keyframes cellPulseStrong {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes mosaicIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Spotlight still: a slow ken-burns so the frame keeps breathing */
+@keyframes spotlightDrift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(0, -1.5%, 0); }
+}
+
+.mosaic-in {
+  animation: mosaicIn 0.4s ease-out both;
+}
+
+.marquee-area:has(.marquee-card:hover) .marquee-track {
+  animation-play-state: paused !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes cursorRainbow {
+  0% { filter: hue-rotate(0deg); transform: scale(0.85); }
+  50% { filter: hue-rotate(180deg); transform: scale(1.15); }
+  100% { filter: hue-rotate(360deg); transform: scale(0.85); }
+}
+
+@keyframes slashPulse {
+  0% { filter: hue-rotate(0deg); opacity: 0.65; transform: translateY(-50%) scale(0.96); }
+  50% { filter: hue-rotate(180deg); opacity: 1; transform: translateY(-50%) scale(1.06); }
+  100% { filter: hue-rotate(360deg); opacity: 0.65; transform: translateY(-50%) scale(0.96); }
+}
+
+@keyframes slashGlow {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes shimmerSweep {
+  from { background-position: 115% 0; }
+  to { background-position: -25% 0; }
+}
+
+/* Footer wordmark: pastel holographic light flowing diagonally */
+.aura-holo {
+  /* one smooth cool foil across the whole word (cyan, violet, pink, mint) */
+  background-image: linear-gradient(135deg, #93d4e0 0%, #b3a8e2 35%, #d9aed0 62%, #9ad8bc 100%);
+  background-size: var(--w) var(--h);
+  background-position: calc(var(--x) * -1) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(190,160,240,.18));
+}
+
+.aura-holo-lit {
+  animation: auraHoloHue 8s linear infinite;
+}
+
+/* Iridescence: hue drifts within a cool-only range and back, no stops */
+@keyframes auraHoloHue {
+  0%, 100% { filter: hue-rotate(-30deg) drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(190,160,240,.18)); }
+  25% { filter: hue-rotate(20deg) drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(190,160,240,.18)); }
+  50% { filter: hue-rotate(70deg) drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(190,160,240,.18)); }
+  75% { filter: hue-rotate(20deg) drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(190,160,240,.18)); }
+}
+
+/* Each letter slides out from under the previous one, blur to focus */
+.aura-letter-in {
+  opacity: 0;
+  animation: auraLetterIn .7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes auraLetterIn {
+  from { opacity: 0; transform: translateX(-55%); filter: blur(6px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-holo-lit { animation: none; }
+  .aura-letter-in { animation: none; opacity: 1; }
+  .spotlight-drift { animation: none; }
+}
+
+/* Phones drop the ken-burns still: one less large layer to composite while
+   scrolling, which is what low-end devices feel first */
+@media (max-width: 767px) {
+  .spotlight-drift { animation: none; }
+}
+
+/* 3D footer wordmark: ribbed sliced extrusion + iridescent chrome face */
+.aura-slice {
+  -webkit-text-stroke: 1px #222226;
+}
+
+.aura-foil-face {
+  background-image:
+    linear-gradient(105deg, transparent 38%, rgba(255,255,255,.2) 45%, rgba(255,255,255,.95) 50%, rgba(255,255,255,.2) 55%, transparent 62%),
+    linear-gradient(115deg, #C8A2C8 0%, #FBAED2 20%, #FDD870 38%, #5CDB95 56%, #5BC0BE 74%, #A390E4 90%, #C8A2C8 100%);
+  background-size: 260% 260%, 300% 100%;
+  background-position: 50% 50%, 50% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.5px rgba(255,255,255,.35);
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 -1px 0 rgba(255,255,255,.35));
+}
+
+/* Legacy flat foil (unused) */
+.footer-shimmer {
+  --foil: linear-gradient(112deg, #6b6680 0%, #c9b8e8 12%, #f8f1ff 19%, #f472b6 27%, #fbb24c 36%, #4ade80 47%, #f8f8f4 54%, #38bdf8 62%, #a78bfa 71%, #eee3f5 82%, #6b6680 100%);
+  background-image: var(--foil);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35));
+  transition: filter .35s ease, background-size .35s ease;
+}
+
+.footer-shimmer:hover {
+  background-image:
+    radial-gradient(ellipse at 18% 45%, rgba(244,114,182,.9), transparent 28%),
+    radial-gradient(ellipse at 60% 72%, rgba(74,222,128,.7), transparent 33%),
+    linear-gradient(105deg, transparent 40%, rgba(255,255,255,.85) 48%, rgba(255,255,255,.95) 50%, rgba(255,255,255,.85) 52%, transparent 60%),
+    var(--foil);
+  background-size: 190% 175%, 190% 175%, 250% 100%, 100% 100%;
+  animation: foilWake 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(174,135,212,.25));
+}
+
+@keyframes foilWake {
+  0%, 100% { background-position: 0% 45%, 100% 80%, 100% 0, 0 0; }
+  50% { background-position: 82% 55%, 15% 20%, 0% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-shimmer:hover {
+    animation: none;
+    background-position: 30% 45%, 60% 60%, 50% 0, 0 0;
+  }
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes handleSlide {
+  from { left: 0; }
+  to { left: calc(100% - 13px); }
+}
+
+@keyframes meterSweep {
+  from { background-position-x: var(--sweep-start); }
+  to { background-position-x: calc(var(--sweep-start) + var(--sweep-span)); }
+}
+
+@keyframes meterBar {
+  from { transform: scaleY(0.28); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes dividerHue {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes menuPanelIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes letterCondense {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rayPulse {
+  from { transform: scaleY(0.15); opacity: 0.25; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes sparkSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cursorSpark {
+  0% { opacity: 0.6; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(1.4) translateY(-8px); }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    /* Ink the carousel's edge wash fades into */
+    --fade-ink: 0, 0, 0;
+    /* Filter pill: the fill follows the room, the rainbow edge never does */
+    --chip-fill: #000000;
+    --chip-edge: #8b8b93;
+    --font-heading: "GoogleSansFlex", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "GoogleSansFlex", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Stack Sans Notch", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  /* A placeholder is read, not guessed at: #8b8b93 clears AA on the dark page
+     and #6b6b73 clears it on the bright one. */
+  ::placeholder {
+    color: #8b8b93;
+    opacity: 1;
+  }
+
+  /* #55555e clears 7:1 on the bright page, so a hint is readable before it is
+     typed over — the old grey sat at 3.4:1. */
+  html.bright ::placeholder {
+    color: #55555e;
+  }
+
+  .app-cursor-hidden,
+  .app-cursor-hidden * {
+    cursor: none;
+  }
+}
+
+/* ── Unified typography: three condensed GoogleSansFlex styles ───────────── */
+@layer components {
+  /* Smallest step, 14px. Italic variant carries descriptions and quiet copy. */
+  .text-caption-italic {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: lowercase;
+    letter-spacing: -0.032em;
+    line-height: 1.5;
+    padding-right: 0.2em;
+  }
+
+  /* Smallest step, 14px. Label variant carries tags, categories and captions. */
+  .text-caption-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
+
+  /* Smallest step, 14px. Plain variant: card titles and navigation. */
+  .text-caption-plain {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -0.04em;
+    line-height: 1.4;
+  }
+
+  /* Display step, 14px: song titles, menu items and section labels in the
+     notched face, normal weight, slightly condensed, Title Case. */
+  .text-title-notch {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: capitalize;
+    letter-spacing: -0.03em;
+    line-height: 1.4;
+  }
+
+  /* Shared section label: one look for every section marker on the page. */
+  .text-section-label {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: capitalize;
+    letter-spacing: -0.024em;
+    line-height: 1.4;
+    @apply text-zinc-400;
+  }
+
+  /* Headline step: page and section titles. */
+  .text-heading {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .spotlight-drift {
+    animation: spotlightDrift 26s ease-in-out infinite alternate;
+  }
+}
+
+/* ── The bright room ─────────────────────────────────────────────────────── */
+/* One class on <html> turns the house over: surfaces lighten, ink darkens,
+   hairlines soften. Artwork keeps its own light ink via .on-media. */
+html.bright {
+  color-scheme: light;
+  --fade-ink: 246, 246, 242;
+  --chip-fill: #ffffff;
+  --chip-edge: rgba(17, 17, 20, 0.18);
+}
+
+html.bright body {
+  background-color: #f2f2ee;
+  color: #141416;
+}
+
+html.bright .bg-black { background-color: #f6f6f2 !important; }
+html.bright .bg-zinc-950,
+html.bright .bg-zinc-900 { background-color: #ffffff !important; }
+html.bright .bg-zinc-800 { background-color: #e8e8e2 !important; }
+html.bright .bg-white\/5 { background-color: rgba(17, 17, 20, 0.045) !important; }
+html.bright .bg-white\/10 { background-color: rgba(17, 17, 20, 0.08) !important; }
+html.bright .bg-zinc-900\/95 { background-color: rgba(255, 255, 255, 0.95) !important; }
+html.bright .bg-black\/70 { background-color: rgba(255, 255, 255, 0.86) !important; }
+html.bright .hover\:bg-black:hover { background-color: #ffffff !important; }
+html.bright .bg-black\/20 { background-color: rgba(255, 255, 255, 0.6) !important; }
+html.bright .scroll-top {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(17, 17, 20, 0.12) !important;
+}
+
+html.bright .text-white { color: #101013 !important; }
+html.bright .text-zinc-100 { color: #141417 !important; }
+html.bright .text-zinc-200 { color: #26262b !important; }
+html.bright .text-zinc-300 { color: #3b3b42 !important; }
+html.bright .text-zinc-400 { color: #4e4e57 !important; }
+html.bright .text-zinc-500 { color: #64646d !important; }
+html.bright .text-zinc-600 { color: #8b8b93 !important; }
+html.bright .text-zinc-700 { color: #c9c9d1 !important; }
+
+/* Hover states follow the same ink, so nothing turns invisible on a light page */
+html.bright .hover\:text-white:hover,
+html.bright .hover\:text-zinc-200:hover { color: #101013 !important; }
+html.bright .hover\:text-zinc-300:hover,
+html.bright .hover\:text-zinc-400:hover { color: #3b3b42 !important; }
+html.bright .hover\:border-white:hover { border-color: rgba(17, 17, 20, 0.7) !important; }
+html.bright .hover\:border-white\/60:hover { border-color: rgba(17, 17, 20, 0.6) !important; }
+
+html.bright .border-white\/5 { border-color: rgba(17, 17, 20, 0.07) !important; }
+html.bright .border-white\/10 { border-color: rgba(17, 17, 20, 0.1) !important; }
+html.bright .border-white\/15 { border-color: rgba(17, 17, 20, 0.14) !important; }
+html.bright .border-white\/25 { border-color: rgba(17, 17, 20, 0.22) !important; }
+html.bright .ring-white\/10 { --tw-ring-color: rgba(17, 17, 20, 0.1) !important; }
+html.bright .ring-white\/20 { --tw-ring-color: rgba(17, 17, 20, 0.16) !important; }
+
+/* The brand mark keeps its own ink; the hero reel follows the room, and its
+   captions are painted in whichever ink that room needs */
+html.bright .wordmark { color: #1b1b1f !important; }
+
+/* Anything printed over artwork stays light in both rooms */
+html.bright .on-media,
+html.bright .on-media .text-white,
+html.bright .on-media .text-zinc-100,
+html.bright .on-media .text-zinc-200,
+html.bright .on-media .text-zinc-300,
+html.bright .on-media .text-zinc-400 {
+  color: #ffffff !important;
+}
+
+/* The switch itself: colour eases for the length of the change only */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    fill 0.55s ease,
+    stroke 0.55s ease !important;
+}
+
+html.theme-transition .wordmark {
+  animation: brandFlash 0.9s ease-out;
+}
+
+html.bright.theme-transition .wordmark {
+  animation: brandFlashLight 0.9s ease-out;
+}
+
+@keyframes brandFlash {
+  0%, 100% { text-shadow: none; }
+  25% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.85), 0 0 36px rgba(170, 160, 255, 0.5); }
+}
+
+@keyframes brandFlashLight {
+  0%, 100% { text-shadow: none; }
+  25% { text-shadow: 0 0 12px rgba(20, 20, 24, 0.35), 0 3px 26px rgba(90, 90, 140, 0.28); }
+}
+
+/* ── The switch, frame by frame ──────────────────────────────────────────── */
+/* Where the browser can snapshot the page, the incoming room is revealed from
+   the switch itself as one circle of light — no cross-fade mush, no element
+   racing another. Colour transitions are frozen for the length of the capture,
+   so the incoming frame is recorded in its final colours. */
+html.theme-vt *,
+html.theme-vt *::before,
+html.theme-vt *::after {
+  transition: none !important;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: themeReveal 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes themeReveal {
+  from { clip-path: circle(0px at var(--tx, 50%) var(--ty, 0%)); }
+  to { clip-path: circle(160vmax at var(--tx, 50%) var(--ty, 0%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition .wordmark,
+  html.bright.theme-transition .wordmark { animation: none; }
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* ── The water cursor ────────────────────────────────────────────────────── */
+/* Ring, glow and ripples live on the compositor: transform and opacity only,
+   so scrolling a heavy page never makes the pointer stutter. */
+.cursor-ring {
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 7px rgba(255, 255, 255, 0.22), 0 0 12px rgba(180, 220, 255, 0.18);
+  will-change: transform, opacity;
+}
+
+.cursor-glow {
+  background: radial-gradient(circle, rgba(150, 205, 255, 0.16) 0%, rgba(150, 205, 255, 0.05) 45%, rgba(150, 205, 255, 0) 72%);
+  will-change: transform, opacity;
+}
+
+.cursor-dot {
+  background-color: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.cursor-ripple {
+  border: 1px solid currentColor;
+  color: rgba(206, 232, 255, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+html.bright .cursor-ring {
+  border-color: rgba(17, 17, 20, 0.72);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.5), 0 0 10px rgba(20, 30, 50, 0.12);
+}
+
+html.bright .cursor-glow {
+  background: radial-gradient(circle, rgba(30, 60, 110, 0.1) 0%, rgba(30, 60, 110, 0.035) 45%, rgba(30, 60, 110, 0) 72%);
+}
+
+html.bright .cursor-ripple {
+  color: rgba(24, 40, 66, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot { animation: none; }
+}
+
+/* ── Home furniture that carries its own ink in both rooms ───────────────── */
+/* The rank numeral printed behind a poster: an outline that reads on either page */
+.rank-mark {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+  color: rgba(0, 0, 0, 0.45);
+}
+
+html.bright .rank-mark {
+  -webkit-text-stroke: 1px rgba(17, 17, 20, 0.42);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Poster lift: one shadow for each room, so depth never turns to mud */
+.poster-card {
+  transition: transform 0.3s ease-out, box-shadow 0.35s ease;
+}
+
+.poster-card:hover {
+  box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+html.bright .poster-card:hover {
+  box-shadow: 0 26px 60px -24px rgba(20, 20, 30, 0.35), 0 0 0 1px rgba(17, 17, 20, 0.06);
+}
+
+/* Genre doors: a slab of the page's own surface, lit from the top corner */
+.genre-tile {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+}
+
+.genre-tile:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+html.bright .genre-tile {
+  border-color: rgba(17, 17, 20, 0.12);
+  background-image: linear-gradient(135deg, rgba(17, 17, 20, 0.045), rgba(17, 17, 20, 0));
+}
+
+html.bright .genre-tile:hover {
+  border-color: rgba(17, 17, 20, 0.4);
+}
+
+.genre-tile-glow {
+  background: radial-gradient(120% 90% at 8% 0%, rgba(255, 255, 255, 0.08), transparent 62%);
+}
+
+html.bright .genre-tile-glow {
+  background: radial-gradient(120% 90% at 8% 0%, rgba(17, 17, 20, 0.06), transparent 62%);
+}
+
+/* Studio marks arrive in every ink there is: one monochrome wall for both rooms */
+.company-logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.72;
+}
+
+html.bright .company-logo {
+  filter: brightness(0);
+  opacity: 0.6;
+}
+
+.genre-index {
+  color: #3f3f46;
+}
+
+html.bright .genre-index {
+  color: #c9c9d1;
+}
+
+/* ── Feed headline frames ────────────────────────────────────────────────── */
+/* Three SEO headlines share one slot; each arrives in its own hand — a line
+   rising out of the floor, a title pulling into focus, a wipe across the line.
+   Everything is CSS, so the home page carries no animation library. */
+.frame-line {
+  display: block;
+}
+
+.frame-line > span {
+  display: block;
+}
+
+.frame-kicker {
+  animation: frameKicker 0.8s ease-out both;
+}
+
+.frame-rise .frame-line {
+  overflow: hidden;
+}
+
+.frame-rise .frame-line > span {
+  animation: frameRise 0.85s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.frame-rise .frame-line + .frame-line > span {
+  animation-delay: 0.1s;
+}
+
+.frame-focus .frame-title {
+  animation: frameFocus 0.95s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.frame-wipe .frame-title {
+  animation: frameWipe 0.9s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+@keyframes frameKicker {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes frameRise {
+  from { opacity: 0; transform: translateY(105%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes frameFocus {
+  from { opacity: 0; filter: blur(14px); transform: scale(1.03); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+@keyframes frameWipe {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-kicker,
+  .frame-rise .frame-line > span,
+  .frame-focus .frame-title,
+  .frame-wipe .frame-title {
+    animation: none;
+  }
+}
+
+/* ── Share sheet marks ───────────────────────────────────────────────────── */
+/* The networks with no colour of their own (X, email, more) keep a dark plate
+   in the projection room; in the gallery the plate turns to paper and the mark
+   to ink, so no tile reads as an empty black square on a white sheet. */
+html.bright .share-mono {
+  background-color: rgba(17, 17, 20, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.14);
+}
+
+/* ── Phone masthead ──────────────────────────────────────────────────────── */
+/* The wordmark plate is the one surface that trades places with the room:
+   black on white in the projection room, white on black in the gallery. Both
+   halves travel together on the same clock, so the switch never flickers. */
+.mobile-masthead {
+  background-color: #ffffff;
+  transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-wordmark {
+  color: #000000;
+  transition: color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.bright .mobile-masthead {
+  background-color: #000000 !important;
+}
+
+html.bright .mobile-wordmark {
+  color: #ffffff !important;
+}
+
+/* ── Filter selects ──────────────────────────────────────────────────────── */
+/* A native menu wearing the house's own chevron, with a thumb-sized target on
+   phones so narrowing the shelf is comfortable to tap */
+.filter-select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7' fill='none' stroke='%238b8b93' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M1 1l4.5 4.5L10 1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+
+html.bright .filter-select {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7' fill='none' stroke='%23575760' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M1 1l4.5 4.5L10 1'/%3E%3C/svg%3E");
+}
