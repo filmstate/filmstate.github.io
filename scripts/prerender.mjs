@@ -19,6 +19,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = 'https://filmstate.github.io';
+
+/**
+ * The address a route is finally served at.
+ *
+ * GitHub Pages answers a folder route without its slash with a 301 to the
+ * slashed one, so a canonical or sitemap entry written as `/movie/film-2008`
+ * points at a redirect instead of the page. Every directory route carries the
+ * slash here, and a query string keeps it before the `?`; real files keep
+ * their name untouched.
+ */
+function pageUrl(route) {
+  const q = route.indexOf('?');
+  const p = q === -1 ? route : route.slice(0, q);
+  const rest = q === -1 ? '' : route.slice(q);
+  if (p === '' || p === '/') return `${SITE}/${rest}`;
+  const last = p.split('/').pop() || '';
+  if (last.includes('.')) return `${SITE}${p}${rest}`;
+  return `${SITE}${p.endsWith('/') ? p : `${p}/`}${rest}`;
+}
 const DIST = process.env.DIST_DIR || 'dist';
 const TMDB_KEY = process.env.TMDB_API_KEY || '';
 const CONCURRENCY = 5;
@@ -141,7 +160,7 @@ async function tmdb(endpoint, params = {}) {
 
 /** One route's own head: title, description, canonical, social tags, schema. */
 function render(template, { title, description, route, image, jsonLd, body }) {
-  const url = `${SITE}${route}`;
+  const url = pageUrl(route);
   let html = template;
 
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
@@ -302,6 +321,16 @@ async function build(route) {
   }
 }
 
+/** Sitemap entries must be the addresses the pages actually answer on. */
+function rewriteSitemap() {
+  const file = path.join(DIST, 'sitemap.xml');
+  if (!fs.existsSync(file)) return;
+  const xml = fs.readFileSync(file, 'utf8');
+  const out = xml.replace(/<loc>([^<]+)<\/loc>/g, (m, loc) => `<loc>${pageUrl(loc.replace(SITE, ''))}</loc>`);
+  fs.writeFileSync(file, out);
+  console.log('sitemap rewritten with final addresses');
+}
+
 async function main() {
   // A query string is not a path: `/browse?genre=Action` would become a folder
   // literally named `browse?genre=Action`, which no request ever reaches and
@@ -324,6 +353,7 @@ async function main() {
 
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
   console.log(`prerendered ${written} of ${routes.length} routes (${enriched} with live film data)`);
+  rewriteSitemap();
 }
 
 main().catch((error) => {
