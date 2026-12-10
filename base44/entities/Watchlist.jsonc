@@ -1,0 +1,66 @@
+{
+  "name": "Watchlist",
+  "type": "object",
+  "properties": {
+    "tmdb_id": {
+      "type": "number"
+    },
+    "media_type": {
+      "type": "string",
+      "enum": [
+        "movie",
+        "tv"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "movie"
+    },
+    "title": {
+      "type": "string"
+    },
+    "poster_path": {
+      "type": "string"
+    },
+    "backdrop_path": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "overview": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tmdb_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

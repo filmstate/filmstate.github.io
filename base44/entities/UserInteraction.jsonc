@@ -1,0 +1,44 @@
+{
+  "name": "UserInteraction",
+  "type": "object",
+  "properties": {
+    "content_id": {
+      "type": "string"
+    },
+    "interaction_type": {
+      "type": "string",
+      "enum": [
+        "like",
+        "dislike",
+        "save"
+      ]
+    }
+  },
+  "required": [
+    "content_id",
+    "interaction_type"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

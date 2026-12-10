@@ -1,0 +1,15 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "vibe_profile": {
+      "type": "string",
+      "description": "AI-analyzed taste summary text, recalculated on every like/dislike"
+    },
+    "vibe_tags": {
+      "type": "object",
+      "description": "Map of vibe tag to affinity weight",
+      "additionalProperties": true
+    }
+  }
+}

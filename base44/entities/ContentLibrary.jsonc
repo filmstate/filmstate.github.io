@@ -1,0 +1,92 @@
+{
+  "name": "ContentLibrary",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "Music",
+        "Movies",
+        "Books"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "ai_vibe_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cover_art_url": {
+      "type": "string"
+    },
+    "cover_key": {
+      "type": "string",
+      "description": "Original cover file name; stable id used by the curated Movies/Books grids"
+    },
+    "genre": {
+      "type": "string"
+    },
+    "year": {
+      "type": "number"
+    },
+    "length": {
+      "type": "string"
+    },
+    "preview_url": {
+      "type": "string"
+    },
+    "trailer_url": {
+      "type": "string",
+      "description": "Cached AI-generated trailer clip (MP4) so it is generated only once"
+    },
+    "synopsis": {
+      "type": "string",
+      "description": "Book synopsis written to match the cover"
+    },
+    "logline": {
+      "type": "string",
+      "description": "One short sentence shown on the movie card, generated once and cached"
+    },
+    "album": {
+      "type": "string",
+      "description": "Cached album name for music, generated once"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "page_count": {
+      "type": "number"
+    },
+    "copyright": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
